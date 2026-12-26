@@ -1013,7 +1013,7 @@ query TIT
 WITH RECURSIVE digits(z, lp) AS (
     VALUES ('1', 1)
     UNION ALL
-    SELECT CAST(lp + 1 AS TEXT), lp + 1 FROM digits WHERE lp < 3
+    SELECT CAST(lp + 1 AS TEXT) AS z, lp + 1 AS lp FROM digits WHERE lp < 3
 ) SELECT z, lp, arrow_typeof(z) FROM digits ORDER BY lp;
 ----
 1 1 Utf8
@@ -1025,7 +1025,7 @@ query TT
 WITH RECURSIVE digits(z, lp) AS (
     VALUES ('1', 1)
     UNION ALL
-    SELECT CAST(lp + 1 AS TEXT), lp + 1 FROM digits WHERE lp < 2
+    SELECT CAST(lp + 1 AS TEXT) AS z, lp + 1 AS lp FROM digits WHERE lp < 2
 ), x(s, ind) AS (
     VALUES ('..', 1)
     UNION ALL

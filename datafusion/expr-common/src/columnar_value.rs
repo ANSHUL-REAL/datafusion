@@ -356,7 +356,7 @@ fn checked_utf8_len(lengths: impl IntoIterator<Item = usize>) -> Result<usize> {
     lengths.into_iter().try_fold(0usize, |total, len| {
         total
             .checked_add(len)
-            .filter(|&sum| sum <= i32::MAX as usize)
+            .filter(|&sum| i32::try_from(sum).is_ok())
             .ok_or_else(|| {
                 exec_datafusion_err!(
                     "Utf8View to Utf8 cast exceeds the 32-bit offset limit"
